@@ -1,0 +1,2230 @@
+{
+  "schema": 1,
+  "label": "baseline",
+  "created": "2026-11-26T09:49:18+00:00",
+  "git": {
+    "commit": "3dbc814",
+    "dirty": false
+  },
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpus": 12,
+    "python": "3.12.0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "chromium": "156.0.8078.4"
+  },
+  "method": {
+    "server": "werkzeug threaded dev server, hermetic (BASE_ENV + FakeUpstream), SQLite file",
+    "seed": {
+      "posts": 120,
+      "activity": 1000
+    },
+    "page_runs": {
+      "cold": 5,
+      "warm": 3
+    },
+    "api_runs": 100,
+    "api_concurrency": "10 workers x 20 requests",
+    "targets": {
+      "lcp_ms": 2500,
+      "fcp_ms": 1800,
+      "ttfb_ms": 800,
+      "inp_ms": 200,
+      "cls": 0.1,
+      "weight_kb": 1024,
+      "js_gzip_kb": 200
+    }
+  },
+  "api": {
+    "endpoints": {
+      "GET /api/health": {
+        "sequential": {
+          "p50": 2.44,
+          "p95": 4.0,
+          "p99": 4.46,
+          "mean": 2.65,
+          "max": 5.15
+        },
+        "concurrent": {
+          "p50": 10.56,
+          "p95": 24.93,
+          "p99": 32.92,
+          "mean": 12.29,
+          "max": 40.39
+        },
+        "bytes": 106,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "GET /api/config": {
+        "sequential": {
+          "p50": 2.56,
+          "p95": 4.34,
+          "p99": 5.06,
+          "mean": 2.79,
+          "max": 7.19
+        },
+        "concurrent": {
+          "p50": 10.38,
+          "p95": 23.76,
+          "p99": 37.08,
+          "mean": 12.36,
+          "max": 66.66
+        },
+        "bytes": 2807,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "GET / (dashboard)": {
+        "sequential": {
+          "p50": 2.87,
+          "p95": 13.26,
+          "p99": 26.56,
+          "mean": 4.42,
+          "max": 29.41
+        },
+        "concurrent": {
+          "p50": 11.66,
+          "p95": 28.36,
+          "p99": 36.58,
+          "mean": 13.51,
+          "max": 57.95
+        },
+        "bytes": 72952,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "GET poster.css": {
+        "sequential": {
+          "p50": 3.36,
+          "p95": 6.41,
+          "p99": 7.91,
+          "mean": 3.78,
+          "max": 7.95
+        },
+        "concurrent": {
+          "p50": 23.21,
+          "p95": 41.71,
+          "p99": 45.68,
+          "mean": 24.16,
+          "max": 55.8
+        },
+        "bytes": 66957,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "POST /api/social/posts": {
+        "sequential": {
+          "p50": 3.73,
+          "p95": 6.68,
+          "p99": 6.98,
+          "mean": 4.11,
+          "max": 7.64
+        },
+        "concurrent": {
+          "p50": 58.17,
+          "p95": 99.44,
+          "p99": 111.29,
+          "mean": 60.32,
+          "max": 250.52
+        },
+        "bytes": 12596,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "POST /api/activity/list": {
+        "sequential": {
+          "p50": 3.63,
+          "p95": 6.17,
+          "p99": 6.74,
+          "mean": 3.91,
+          "max": 7.48
+        },
+        "concurrent": {
+          "p50": 42.11,
+          "p95": 80.44,
+          "p99": 97.74,
+          "mean": 45.24,
+          "max": 106.47
+        },
+        "bytes": 11705,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "GET /api/settings/status": {
+        "sequential": {
+          "p50": 2.59,
+          "p95": 4.58,
+          "p99": 5.47,
+          "mean": 2.89,
+          "max": 6.02
+        },
+        "concurrent": {
+          "p50": 8.81,
+          "p95": 24.54,
+          "p99": 34.87,
+          "mean": 11.05,
+          "max": 46.09
+        },
+        "bytes": 900,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "GET /api/settings/integrations": {
+        "sequential": {
+          "p50": 2.99,
+          "p95": 5.17,
+          "p99": 5.69,
+          "mean": 3.3,
+          "max": 5.85
+        },
+        "concurrent": {
+          "p50": 9.43,
+          "p95": 25.0,
+          "p99": 27.55,
+          "mean": 11.4,
+          "max": 44.16
+        },
+        "bytes": 17007,
+        "statuses": {
+          "200": 100
+        }
+      },
+      "GET /api/publish/due (none due)": {
+        "sequential": {
+          "p50": 3.05,
+          "p95": 5.74,
+          "p99": 16.07,
+          "mean": 3.78,
+          "max": 23.16
+        },
+        "concurrent": {
+          "p50": 69.41,
+          "p95": 117.93,
+          "p99": 159.48,
+          "mean": 70.77,
+          "max": 160.32
+        },
+        "bytes": 66,
+        "statuses": {
+          "200": 100
+        }
+      }
+    },
+    "mixed_load": {
+      "workers": 10,
+      "requests": 1800,
+      "throughput_rps": 339.9
+    }
+  },
+  "page": {
+    "modules": {
+      "modules": 37,
+      "levels": 4,
+      "per_level": {
+        "1": 1,
+        "2": 16,
+        "3": 19,
+        "4": 1
+      },
+      "deepest": [
+        "ui/view.js"
+      ]
+    },
+    "profiles": {
+      "desktop-localhost": {
+        "throttling": null,
+        "cold": {
+          "ttfb_ms": 4.2,
+          "doc_ms": 5.5,
+          "fcp_ms": 132,
+          "lcp_ms": 132,
+          "cls": 0.0086,
+          "inp_ms": 160,
+          "dcl_ms": 235.3,
+          "load_ms": 237.5,
+          "settled_ms": 1305.2,
+          "js_chain_ms": 202.6,
+          "weight_kb": 614.7
+        },
+        "warm": {
+          "ttfb_ms": 5.2,
+          "doc_ms": 6.2,
+          "fcp_ms": 96,
+          "lcp_ms": 96,
+          "cls": 0.0032,
+          "inp_ms": 0,
+          "dcl_ms": 117.2,
+          "load_ms": 127.5,
+          "settled_ms": 1164.9,
+          "js_chain_ms": 83.0,
+          "weight_kb": 96.4
+        },
+        "interactions": {
+          "close settings (Escape)": {
+            "duration": 160,
+            "input_delay": 0.3,
+            "processing": 5.6,
+            "presentation": 151.6,
+            "seen_in_runs": 5
+          },
+          "open settings": {
+            "duration": 104,
+            "input_delay": 0.6,
+            "processing": 20.4,
+            "presentation": 82.0,
+            "seen_in_runs": 5
+          },
+          "theme toggle (to dark)": {
+            "duration": 48,
+            "input_delay": 0.8,
+            "processing": 1.4,
+            "presentation": 45.9,
+            "seen_in_runs": 5
+          },
+          "theme toggle (to light)": {
+            "duration": 40,
+            "input_delay": 0.3,
+            "processing": 1.1,
+            "presentation": 38.7,
+            "seen_in_runs": 5
+          }
+        },
+        "cold_first": {
+          "ttfb_ms": 14.699999988079071,
+          "doc_ms": 18.399999991059303,
+          "fcp_ms": 176,
+          "lcp_ms": 176,
+          "lcp_element": "p",
+          "cls": 0.009010740672831634,
+          "inp_ms": 232,
+          "interactions": [
+            {
+              "interaction": "close settings (Escape)",
+              "target": "button#close-settings",
+              "duration": 232,
+              "input_delay": 1.5,
+              "processing": 15.9,
+              "presentation": 213.1
+            },
+            {
+              "interaction": "open settings",
+              "target": "button#open-settings",
+              "duration": 128,
+              "input_delay": 0.8,
+              "processing": 45.0,
+              "presentation": 82.0
+            },
+            {
+              "interaction": "theme toggle (to dark)",
+              "target": "",
+              "duration": 104,
+              "input_delay": 7.4,
+              "processing": 5.0,
+              "presentation": 87.1
+            },
+            {
+              "interaction": "theme toggle (to light)",
+              "target": "",
+              "duration": 48,
+              "input_delay": 0.5,
+              "processing": 1.8,
+              "presentation": 45.5
+            }
+          ],
+          "dcl_ms": 363.09999999403954,
+          "load_ms": 375,
+          "settled_ms": 3685.6661000056192,
+          "js_chain_ms": 264.79999999701977,
+          "requests": 58,
+          "weight_kb": 614.44921875,
+          "html_kb": 71.2421875,
+          "by_kind": {
+            "css": {
+              "count": 1,
+              "transfer_kb": 65.7,
+              "decoded_kb": 65.4
+            },
+            "js": {
+              "count": 37,
+              "transfer_kb": 452.3,
+              "decoded_kb": 441.4
+            },
+            "api": {
+              "count": 4,
+              "transfer_kb": 25.0,
+              "decoded_kb": 23.8
+            },
+            "outside": {
+              "count": 15,
+              "transfer_kb": 0.0,
+              "decoded_kb": 0.0
+            }
+          },
+          "render_blocking": [
+            "/assets/9d37ea1c1f68/css/poster.css"
+          ],
+          "outside_requests_blocked": 15,
+          "page_errors": [],
+          "interaction_error": ""
+        },
+        "warm_first": {
+          "ttfb_ms": 4.9000000059604645,
+          "doc_ms": 5.5,
+          "fcp_ms": 100,
+          "lcp_ms": 100,
+          "lcp_element": "p",
+          "cls": 0.003213336447704082,
+          "inp_ms": 0,
+          "interactions": [],
+          "dcl_ms": 117.20000000298023,
+          "load_ms": 127.5,
+          "settled_ms": 1164.9273999937577,
+          "js_chain_ms": 83.0,
+          "requests": 57,
+          "weight_kb": 96.2509765625,
+          "html_kb": 71.2421875,
+          "by_kind": {
+            "css": {
+              "count": 1,
+              "transfer_kb": 0.0,
+              "decoded_kb": 65.4
+            },
+            "js": {
+              "count": 37,
+              "transfer_kb": 0.0,
+              "decoded_kb": 441.4
+            },
+            "api": {
+              "count": 3,
+              "transfer_kb": 24.7,
+              "decoded_kb": 23.8
+            },
+            "outside": {
+              "count": 15,
+              "transfer_kb": 0.0,
+              "decoded_kb": 0.0
+            }
+          },
+          "render_blocking": [
+            "/assets/9d37ea1c1f68/css/poster.css"
+          ],
+          "outside_requests_blocked": 15,
+          "page_errors": [],
+          "interaction_error": ""
+        },
+        "runs": {
+          "cold": [
+            {
+              "ttfb_ms": 14.699999988079071,
+              "doc_ms": 18.399999991059303,
+              "fcp_ms": 176,
+              "lcp_ms": 176,
+              "lcp_element": "p",
+              "cls": 0.009010740672831634,
+              "inp_ms": 232,
+              "interactions": [
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 232,
+                  "input_delay": 1.5,
+                  "processing": 15.9,
+                  "presentation": 213.1
+                },
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 128,
+                  "input_delay": 0.8,
+                  "processing": 45.0,
+                  "presentation": 82.0
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 104,
+                  "input_delay": 7.4,
+                  "processing": 5.0,
+                  "presentation": 87.1
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 48,
+                  "input_delay": 0.5,
+                  "processing": 1.8,
+                  "presentation": 45.5
+                }
+              ],
+              "dcl_ms": 363.09999999403954,
+              "load_ms": 375,
+              "settled_ms": 3685.6661000056192,
+              "js_chain_ms": 264.79999999701977,
+              "requests": 58,
+              "weight_kb": 614.44921875,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.0,
+                  "decoded_kb": 23.8
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 3.6000000089406967,
+              "doc_ms": 4.299999997019768,
+              "fcp_ms": 96,
+              "lcp_ms": 96,
+              "lcp_element": "p",
+              "cls": 0.00859566374362245,
+              "inp_ms": 128,
+              "interactions": [
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 128,
+                  "input_delay": 0.2,
+                  "processing": 5.6,
+                  "presentation": 121.2
+                },
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 88,
+                  "input_delay": 0.6,
+                  "processing": 21.0,
+                  "presentation": 66.3
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 48,
+                  "input_delay": 1.2,
+                  "processing": 1.5,
+                  "presentation": 44.9
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 40,
+                  "input_delay": 0.2,
+                  "processing": 1.1,
+                  "presentation": 38.7
+                }
+              ],
+              "dcl_ms": 204.1000000089407,
+              "load_ms": 206.40000000596046,
+              "settled_ms": 1265.0293000042439,
+              "js_chain_ms": 173.0,
+              "requests": 58,
+              "weight_kb": 614.58203125,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.1,
+                  "decoded_kb": 23.9
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 4.200000002980232,
+              "doc_ms": 5,
+              "fcp_ms": 132,
+              "lcp_ms": 132,
+              "lcp_element": "p",
+              "cls": 0.00859566374362245,
+              "inp_ms": 144,
+              "interactions": [
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 144,
+                  "input_delay": 0.2,
+                  "processing": 5.2,
+                  "presentation": 137.5
+                },
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 96,
+                  "input_delay": 0.6,
+                  "processing": 19.2,
+                  "presentation": 76.1
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 40,
+                  "input_delay": 0.8,
+                  "processing": 1.4,
+                  "presentation": 37.4
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 40,
+                  "input_delay": 0.3,
+                  "processing": 0.9,
+                  "presentation": 38.7
+                }
+              ],
+              "dcl_ms": 196,
+              "load_ms": 198.59999999403954,
+              "settled_ms": 1244.8512999981176,
+              "js_chain_ms": 160.09999999403954,
+              "requests": 58,
+              "weight_kb": 614.71484375,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.2,
+                  "decoded_kb": 24.0
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 4.0999999940395355,
+              "doc_ms": 5.5,
+              "fcp_ms": 116,
+              "lcp_ms": 116,
+              "lcp_element": "p",
+              "cls": 0.00859566374362245,
+              "inp_ms": 160,
+              "interactions": [
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 160,
+                  "input_delay": 0.4,
+                  "processing": 6.1,
+                  "presentation": 151.6
+                },
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 104,
+                  "input_delay": 0.7,
+                  "processing": 20.4,
+                  "presentation": 82.7
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 48,
+                  "input_delay": 0.8,
+                  "processing": 1.3,
+                  "presentation": 45.9
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 32,
+                  "input_delay": 2.0,
+                  "processing": 0.9,
+                  "presentation": 29.1
+                }
+              ],
+              "dcl_ms": 235.29999999701977,
+              "load_ms": 237.5,
+              "settled_ms": 1305.1661999925273,
+              "js_chain_ms": 202.6000000089407,
+              "requests": 58,
+              "weight_kb": 614.84765625,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.4,
+                  "decoded_kb": 24.2
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 5.799999997019768,
+              "doc_ms": 7.0999999940395355,
+              "fcp_ms": 132,
+              "lcp_ms": 132,
+              "lcp_element": "p",
+              "cls": 0.00859566374362245,
+              "inp_ms": 176,
+              "interactions": [
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 176,
+                  "input_delay": 0.3,
+                  "processing": 5.3,
+                  "presentation": 168.9
+                },
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 104,
+                  "input_delay": 0.5,
+                  "processing": 19.7,
+                  "presentation": 83.6
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 56,
+                  "input_delay": 0.7,
+                  "processing": 1.2,
+                  "presentation": 53.9
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 48,
+                  "input_delay": 0.2,
+                  "processing": 1.2,
+                  "presentation": 46.6
+                }
+              ],
+              "dcl_ms": 270.59999999403954,
+              "load_ms": 273.3999999910593,
+              "settled_ms": 1334.1333999997005,
+              "js_chain_ms": 235.90000000596046,
+              "requests": 58,
+              "weight_kb": 614.9287109375,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.4,
+                  "decoded_kb": 24.3
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            }
+          ],
+          "warm": [
+            {
+              "ttfb_ms": 4.9000000059604645,
+              "doc_ms": 5.5,
+              "fcp_ms": 100,
+              "lcp_ms": 100,
+              "lcp_element": "p",
+              "cls": 0.003213336447704082,
+              "inp_ms": 0,
+              "interactions": [],
+              "dcl_ms": 117.20000000298023,
+              "load_ms": 127.5,
+              "settled_ms": 1164.9273999937577,
+              "js_chain_ms": 83.0,
+              "requests": 57,
+              "weight_kb": 96.2509765625,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 3,
+                  "transfer_kb": 24.7,
+                  "decoded_kb": 23.8
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 5.200000002980232,
+              "doc_ms": 6.200000002980232,
+              "fcp_ms": 96,
+              "lcp_ms": 96,
+              "lcp_element": "p",
+              "cls": 0.003213336447704082,
+              "inp_ms": 0,
+              "interactions": [],
+              "dcl_ms": 110.1000000089407,
+              "load_ms": 119.70000000298023,
+              "settled_ms": 1176.4020999980858,
+              "js_chain_ms": 76.59999999403954,
+              "requests": 57,
+              "weight_kb": 96.3837890625,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 3,
+                  "transfer_kb": 24.8,
+                  "decoded_kb": 24.0
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 5.4000000059604645,
+              "doc_ms": 6.4000000059604645,
+              "fcp_ms": 92,
+              "lcp_ms": 92,
+              "lcp_element": "p",
+              "cls": 0.003213336447704082,
+              "inp_ms": 0,
+              "interactions": [],
+              "dcl_ms": 122.20000000298023,
+              "load_ms": 132.5,
+              "settled_ms": 1151.8982999987202,
+              "js_chain_ms": 88.29999999701977,
+              "requests": 57,
+              "weight_kb": 96.5166015625,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 3,
+                  "transfer_kb": 25.0,
+                  "decoded_kb": 24.1
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            }
+          ]
+        }
+      },
+      "mobile-slow4g": {
+        "throttling": {
+          "latency": 562.5,
+          "download": 188743.68,
+          "upload": 86400.0,
+          "cpu": 4
+        },
+        "cold": {
+          "ttfb_ms": 4.3,
+          "doc_ms": 974.8,
+          "fcp_ms": 1844,
+          "lcp_ms": 1844,
+          "cls": 0.0078,
+          "inp_ms": 336,
+          "dcl_ms": 6181,
+          "load_ms": 6189.7,
+          "settled_ms": 7813.3,
+          "js_chain_ms": 5443.0,
+          "weight_kb": 615.3
+        },
+        "warm": {
+          "ttfb_ms": 4,
+          "doc_ms": 975,
+          "fcp_ms": 792,
+          "lcp_ms": 904,
+          "cls": 0.0025,
+          "inp_ms": 0,
+          "dcl_ms": 1101.8,
+          "load_ms": 1160.6,
+          "settled_ms": 2733.7,
+          "js_chain_ms": 214.9,
+          "weight_kb": 96.9
+        },
+        "interactions": {
+          "close settings (Escape)": {
+            "duration": 224,
+            "input_delay": 1.4,
+            "processing": 98.0,
+            "presentation": 122.1,
+            "seen_in_runs": 5
+          },
+          "open settings": {
+            "duration": 336,
+            "input_delay": 5.1,
+            "processing": 247.1,
+            "presentation": 102.3,
+            "seen_in_runs": 5
+          },
+          "theme toggle (to dark)": {
+            "duration": 112,
+            "input_delay": 1.8,
+            "processing": 3.4,
+            "presentation": 100.3,
+            "seen_in_runs": 5
+          },
+          "theme toggle (to light)": {
+            "duration": 144,
+            "input_delay": 1.7,
+            "processing": 8.1,
+            "presentation": 126.9,
+            "seen_in_runs": 5
+          }
+        },
+        "cold_first": {
+          "ttfb_ms": 8.699999988079071,
+          "doc_ms": 974.7999999970198,
+          "fcp_ms": 1844,
+          "lcp_ms": 1844,
+          "lcp_element": "p",
+          "cls": 0.00780628912627551,
+          "inp_ms": 320,
+          "interactions": [
+            {
+              "interaction": "close settings (Escape)",
+              "target": "button#close-settings",
+              "duration": 320,
+              "input_delay": 2.8,
+              "processing": 98.8,
+              "presentation": 216.8
+            },
+            {
+              "interaction": "open settings",
+              "target": "button#open-settings",
+              "duration": 312,
+              "input_delay": 3.9,
+              "processing": 200.0,
+              "presentation": 102.3
+            },
+            {
+              "interaction": "theme toggle (to dark)",
+              "target": "",
+              "duration": 176,
+              "input_delay": 5.1,
+              "processing": 14.7,
+              "presentation": 148.1
+            },
+            {
+              "interaction": "theme toggle (to light)",
+              "target": "",
+              "duration": 144,
+              "input_delay": 2.8,
+              "processing": 13.2,
+              "presentation": 126.9
+            }
+          ],
+          "dcl_ms": 6181,
+          "load_ms": 6189.699999988079,
+          "settled_ms": 7906.951400000253,
+          "js_chain_ms": 5443.0,
+          "requests": 58,
+          "weight_kb": 615.0107421875,
+          "html_kb": 71.2421875,
+          "by_kind": {
+            "css": {
+              "count": 1,
+              "transfer_kb": 65.7,
+              "decoded_kb": 65.4
+            },
+            "js": {
+              "count": 37,
+              "transfer_kb": 452.3,
+              "decoded_kb": 441.4
+            },
+            "api": {
+              "count": 4,
+              "transfer_kb": 25.5,
+              "decoded_kb": 24.3
+            },
+            "outside": {
+              "count": 15,
+              "transfer_kb": 0.0,
+              "decoded_kb": 0.0
+            }
+          },
+          "render_blocking": [
+            "/assets/9d37ea1c1f68/css/poster.css"
+          ],
+          "outside_requests_blocked": 15,
+          "page_errors": [],
+          "interaction_error": ""
+        },
+        "warm_first": {
+          "ttfb_ms": 4,
+          "doc_ms": 985.5,
+          "fcp_ms": 792,
+          "lcp_ms": 888,
+          "lcp_element": "p",
+          "cls": 0.0025494842793367346,
+          "inp_ms": 0,
+          "interactions": [],
+          "dcl_ms": 1101.800000011921,
+          "load_ms": 1142.7000000029802,
+          "settled_ms": 2847.0040999964112,
+          "js_chain_ms": 205.59999999403954,
+          "requests": 57,
+          "weight_kb": 96.81640625,
+          "html_kb": 71.2421875,
+          "by_kind": {
+            "css": {
+              "count": 1,
+              "transfer_kb": 0.0,
+              "decoded_kb": 65.4
+            },
+            "js": {
+              "count": 37,
+              "transfer_kb": 0.0,
+              "decoded_kb": 441.4
+            },
+            "api": {
+              "count": 3,
+              "transfer_kb": 25.3,
+              "decoded_kb": 24.4
+            },
+            "outside": {
+              "count": 15,
+              "transfer_kb": 0.0,
+              "decoded_kb": 0.0
+            }
+          },
+          "render_blocking": [
+            "/assets/9d37ea1c1f68/css/poster.css"
+          ],
+          "outside_requests_blocked": 15,
+          "page_errors": [],
+          "interaction_error": ""
+        },
+        "runs": {
+          "cold": [
+            {
+              "ttfb_ms": 8.699999988079071,
+              "doc_ms": 974.7999999970198,
+              "fcp_ms": 1844,
+              "lcp_ms": 1844,
+              "lcp_element": "p",
+              "cls": 0.00780628912627551,
+              "inp_ms": 320,
+              "interactions": [
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 320,
+                  "input_delay": 2.8,
+                  "processing": 98.8,
+                  "presentation": 216.8
+                },
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 312,
+                  "input_delay": 3.9,
+                  "processing": 200.0,
+                  "presentation": 102.3
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 176,
+                  "input_delay": 5.1,
+                  "processing": 14.7,
+                  "presentation": 148.1
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 144,
+                  "input_delay": 2.8,
+                  "processing": 13.2,
+                  "presentation": 126.9
+                }
+              ],
+              "dcl_ms": 6181,
+              "load_ms": 6189.699999988079,
+              "settled_ms": 7906.951400000253,
+              "js_chain_ms": 5443.0,
+              "requests": 58,
+              "weight_kb": 615.0107421875,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.5,
+                  "decoded_kb": 24.3
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 4.100000008940697,
+              "doc_ms": 977.6000000089407,
+              "fcp_ms": 1844,
+              "lcp_ms": 1844,
+              "lcp_element": "p",
+              "cls": 0.00780628912627551,
+              "inp_ms": 296,
+              "interactions": [
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 296,
+                  "input_delay": 5.6,
+                  "processing": 206.3,
+                  "presentation": 79.5
+                },
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 184,
+                  "input_delay": 0.1,
+                  "processing": 12.2,
+                  "presentation": 170.8
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 152,
+                  "input_delay": 0.3,
+                  "processing": 5.3,
+                  "presentation": 146.4
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 112,
+                  "input_delay": 8.9,
+                  "processing": 8.2,
+                  "presentation": 91.1
+                }
+              ],
+              "dcl_ms": 6185.5,
+              "load_ms": 6195.5,
+              "settled_ms": 7811.61720000091,
+              "js_chain_ms": 5444.5999999940395,
+              "requests": 58,
+              "weight_kb": 615.1435546875,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.6,
+                  "decoded_kb": 24.5
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 4.299999997019768,
+              "doc_ms": 969.6999999880791,
+              "fcp_ms": 1844,
+              "lcp_ms": 1844,
+              "lcp_element": "p",
+              "cls": 0.00780628912627551,
+              "inp_ms": 416,
+              "interactions": [
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 416,
+                  "input_delay": 5.1,
+                  "processing": 264.5,
+                  "presentation": 141.3
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 232,
+                  "input_delay": 1.4,
+                  "processing": 1.3,
+                  "presentation": 228.8
+                },
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 224,
+                  "input_delay": 1.5,
+                  "processing": 98.0,
+                  "presentation": 122.1
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 104,
+                  "input_delay": 1.4,
+                  "processing": 6.2,
+                  "presentation": 96.0
+                }
+              ],
+              "dcl_ms": 6108.79999999702,
+              "load_ms": 6128.899999991059,
+              "settled_ms": 7730.8932000014465,
+              "js_chain_ms": 5432.5,
+              "requests": 58,
+              "weight_kb": 615.2763671875,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.8,
+                  "decoded_kb": 24.6
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 5,
+              "doc_ms": 999.0999999940395,
+              "fcp_ms": 1848,
+              "lcp_ms": 1848,
+              "lcp_element": "p",
+              "cls": 0.00780628912627551,
+              "inp_ms": 336,
+              "interactions": [
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 336,
+                  "input_delay": 9.8,
+                  "processing": 247.1,
+                  "presentation": 75.1
+                },
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 160,
+                  "input_delay": 1.4,
+                  "processing": 69.6,
+                  "presentation": 78.6
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 152,
+                  "input_delay": 4.2,
+                  "processing": 8.8,
+                  "presentation": 138.8
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 104,
+                  "input_delay": 1.7,
+                  "processing": 1.6,
+                  "presentation": 100.3
+                }
+              ],
+              "dcl_ms": 6165.70000000298,
+              "load_ms": 6170.20000000298,
+              "settled_ms": 7813.315999999759,
+              "js_chain_ms": 5454.29999999702,
+              "requests": 58,
+              "weight_kb": 615.4091796875,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 25.9,
+                  "decoded_kb": 24.7
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 4,
+              "doc_ms": 965.5999999940395,
+              "fcp_ms": 1832,
+              "lcp_ms": 1832,
+              "lcp_element": "p",
+              "cls": 0.00780628912627551,
+              "inp_ms": 432,
+              "interactions": [
+                {
+                  "interaction": "open settings",
+                  "target": "button#open-settings",
+                  "duration": 432,
+                  "input_delay": 3.4,
+                  "processing": 311.0,
+                  "presentation": 113.6
+                },
+                {
+                  "interaction": "close settings (Escape)",
+                  "target": "button#close-settings",
+                  "duration": 240,
+                  "input_delay": 1.0,
+                  "processing": 123.9,
+                  "presentation": 88.3
+                },
+                {
+                  "interaction": "theme toggle (to light)",
+                  "target": "",
+                  "duration": 128,
+                  "input_delay": 1.7,
+                  "processing": 8.1,
+                  "presentation": 117.0
+                },
+                {
+                  "interaction": "theme toggle (to dark)",
+                  "target": "",
+                  "duration": 64,
+                  "input_delay": 1.8,
+                  "processing": 3.4,
+                  "presentation": 58.4
+                }
+              ],
+              "dcl_ms": 6217.29999999702,
+              "load_ms": 6231.70000000298,
+              "settled_ms": 7840.298100010841,
+              "js_chain_ms": 5407.100000008941,
+              "requests": 58,
+              "weight_kb": 615.494140625,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 65.7,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 452.3,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 4,
+                  "transfer_kb": 26.0,
+                  "decoded_kb": 24.8
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            }
+          ],
+          "warm": [
+            {
+              "ttfb_ms": 4,
+              "doc_ms": 985.5,
+              "fcp_ms": 792,
+              "lcp_ms": 888,
+              "lcp_element": "p",
+              "cls": 0.0025494842793367346,
+              "inp_ms": 0,
+              "interactions": [],
+              "dcl_ms": 1101.800000011921,
+              "load_ms": 1142.7000000029802,
+              "settled_ms": 2847.0040999964112,
+              "js_chain_ms": 205.59999999403954,
+              "requests": 57,
+              "weight_kb": 96.81640625,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 3,
+                  "transfer_kb": 25.3,
+                  "decoded_kb": 24.4
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 3.5,
+              "doc_ms": 975,
+              "fcp_ms": 708,
+              "lcp_ms": 912,
+              "lcp_element": "p",
+              "cls": 0.0025494842793367346,
+              "inp_ms": 0,
+              "interactions": [],
+              "dcl_ms": 1117.4000000059605,
+              "load_ms": 1160.5999999940395,
+              "settled_ms": 2733.6806999956025,
+              "js_chain_ms": 214.8999999910593,
+              "requests": 57,
+              "weight_kb": 96.94921875,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 3,
+                  "transfer_kb": 25.4,
+                  "decoded_kb": 24.5
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            },
+            {
+              "ttfb_ms": 5.200000002980232,
+              "doc_ms": 967.7000000029802,
+              "fcp_ms": 836,
+              "lcp_ms": 904,
+              "lcp_element": "p",
+              "cls": 0.002810367330994898,
+              "inp_ms": 0,
+              "interactions": [],
+              "dcl_ms": 1084.0999999940395,
+              "load_ms": 1168.3999999910593,
+              "settled_ms": 2718.255500003579,
+              "js_chain_ms": 281.20000000298023,
+              "requests": 57,
+              "weight_kb": 97.08203125,
+              "html_kb": 71.2421875,
+              "by_kind": {
+                "css": {
+                  "count": 1,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 65.4
+                },
+                "js": {
+                  "count": 37,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 441.4
+                },
+                "api": {
+                  "count": 3,
+                  "transfer_kb": 25.5,
+                  "decoded_kb": 24.7
+                },
+                "outside": {
+                  "count": 15,
+                  "transfer_kb": 0.0,
+                  "decoded_kb": 0.0
+                }
+              },
+              "render_blocking": [
+                "/assets/9d37ea1c1f68/css/poster.css"
+              ],
+              "outside_requests_blocked": 15,
+              "page_errors": [],
+              "interaction_error": ""
+            }
+          ]
+        }
+      }
+    },
+    "chromium": "156.0.8078.4",
+    "gzip": {
+      "js_raw_kb": 441.4,
+      "js_gzip_kb": 139.7,
+      "css_raw_kb": 65.4,
+      "css_gzip_kb": 13.5,
+      "html_raw_kb": 71.2,
+      "html_gzip_kb": 15.1
+    }
+  },
+  "build": {
+    "python startup": {
+      "median_s": 0.1,
+      "min_s": 0.09,
+      "max_s": 0.11,
+      "runs": 5,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": ""
+    },
+    "import poster (cold start)": {
+      "median_s": 0.62,
+      "min_s": 0.62,
+      "max_s": 0.63,
+      "runs": 5,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "",
+      "net_s": 0.52
+    },
+    "ruff check (no cache)": {
+      "median_s": 0.19,
+      "min_s": 0.19,
+      "max_s": 0.27,
+      "runs": 3,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "All checks passed!"
+    },
+    "mypy strict (cold cache)": {
+      "median_s": 6.64,
+      "min_s": 6.18,
+      "max_s": 7.1,
+      "runs": 2,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "Success: no issues found in 44 source files"
+    },
+    "mypy strict (warm cache)": {
+      "median_s": 0.46,
+      "min_s": 0.45,
+      "max_s": 0.47,
+      "runs": 3,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "Success: no issues found in 44 source files"
+    },
+    "check_js": {
+      "median_s": 0.26,
+      "min_s": 0.25,
+      "max_s": 0.26,
+      "runs": 3,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "static/js: 37 modules, 0 problems"
+    },
+    "pytest server suite": {
+      "median_s": 16.17,
+      "min_s": 16.13,
+      "max_s": 18.03,
+      "runs": 3,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "469 passed in 15.13s"
+    },
+    "pytest browser suite": {
+      "median_s": 146.63,
+      "min_s": 146.63,
+      "max_s": 146.63,
+      "runs": 1,
+      "ok": true,
+      "failed_runs": 0,
+      "failures": [],
+      "last_line": "69 passed in 145.54s (0:02:25)"
+    },
+    "create_app_ms": 28.8,
+    "not_applicable": {
+      "cold build / HMR": "no build step: plain ES modules, assets hashed when the app starts",
+      "docker build": "no Dockerfile (deployed as a Vercel Python function)"
+    }
+  },
+  "metrics": {
+    "page.desktop-localhost.cold.ttfb_ms": {
+      "value": 4.2,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.doc_ms": {
+      "value": 5.5,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.fcp_ms": {
+      "value": 132,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.lcp_ms": {
+      "value": 132,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.cls": {
+      "value": 0.0086,
+      "unit": "",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.inp_ms": {
+      "value": 160,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.dcl_ms": {
+      "value": 235.3,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.load_ms": {
+      "value": 237.5,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.js_chain_ms": {
+      "value": 202.6,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.cold.weight_kb": {
+      "value": 614.7,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.ttfb_ms": {
+      "value": 5.2,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.doc_ms": {
+      "value": 6.2,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.fcp_ms": {
+      "value": 96,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.lcp_ms": {
+      "value": 96,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.cls": {
+      "value": 0.0032,
+      "unit": "",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.dcl_ms": {
+      "value": 117.2,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.load_ms": {
+      "value": 127.5,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.js_chain_ms": {
+      "value": 83.0,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.desktop-localhost.warm.weight_kb": {
+      "value": 96.4,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.doc_ms": {
+      "value": 974.8,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.fcp_ms": {
+      "value": 1844,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.lcp_ms": {
+      "value": 1844,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.cls": {
+      "value": 0.0078,
+      "unit": "",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.inp_ms": {
+      "value": 336,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.dcl_ms": {
+      "value": 6181,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.load_ms": {
+      "value": 6189.7,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.js_chain_ms": {
+      "value": 5443.0,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.cold.weight_kb": {
+      "value": 615.3,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.doc_ms": {
+      "value": 975,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.fcp_ms": {
+      "value": 792,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.lcp_ms": {
+      "value": 904,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.cls": {
+      "value": 0.0025,
+      "unit": "",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.dcl_ms": {
+      "value": 1101.8,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.load_ms": {
+      "value": 1160.6,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.js_chain_ms": {
+      "value": 214.9,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "page.mobile-slow4g.warm.weight_kb": {
+      "value": 96.9,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.requests": {
+      "value": 58,
+      "unit": "count",
+      "better": "lower"
+    },
+    "page.html_kb": {
+      "value": 71.2,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.js_raw_kb": {
+      "value": 441.4,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.js_gzip_kb": {
+      "value": 139.7,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.css_raw_kb": {
+      "value": 65.4,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.css_gzip_kb": {
+      "value": 13.5,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.html_raw_kb": {
+      "value": 71.2,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.html_gzip_kb": {
+      "value": 15.1,
+      "unit": "KB",
+      "better": "lower"
+    },
+    "page.module_levels": {
+      "value": 4,
+      "unit": "count",
+      "better": "lower"
+    },
+    "api.GET /api/health.p50": {
+      "value": 2.44,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/health.p95": {
+      "value": 4.0,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/health.mixed.p95": {
+      "value": 24.93,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/health.bytes": {
+      "value": 106,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.GET /api/config.p50": {
+      "value": 2.56,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/config.p95": {
+      "value": 4.34,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/config.mixed.p95": {
+      "value": 23.76,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/config.bytes": {
+      "value": 2807,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.GET / (dashboard).p50": {
+      "value": 2.87,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET / (dashboard).p95": {
+      "value": 13.26,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET / (dashboard).mixed.p95": {
+      "value": 28.36,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET / (dashboard).bytes": {
+      "value": 72952,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.GET poster.css.p50": {
+      "value": 3.36,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET poster.css.p95": {
+      "value": 6.41,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET poster.css.mixed.p95": {
+      "value": 41.71,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET poster.css.bytes": {
+      "value": 66957,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.POST /api/social/posts.p50": {
+      "value": 3.73,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.POST /api/social/posts.p95": {
+      "value": 6.68,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.POST /api/social/posts.mixed.p95": {
+      "value": 99.44,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.POST /api/social/posts.bytes": {
+      "value": 12596,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.POST /api/activity/list.p50": {
+      "value": 3.63,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.POST /api/activity/list.p95": {
+      "value": 6.17,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.POST /api/activity/list.mixed.p95": {
+      "value": 80.44,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.POST /api/activity/list.bytes": {
+      "value": 11705,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.GET /api/settings/status.p50": {
+      "value": 2.59,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/settings/status.p95": {
+      "value": 4.58,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/settings/status.mixed.p95": {
+      "value": 24.54,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/settings/status.bytes": {
+      "value": 900,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.GET /api/settings/integrations.p50": {
+      "value": 2.99,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/settings/integrations.p95": {
+      "value": 5.17,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/settings/integrations.mixed.p95": {
+      "value": 25.0,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/settings/integrations.bytes": {
+      "value": 17007,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.GET /api/publish/due (none due).p50": {
+      "value": 3.05,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/publish/due (none due).p95": {
+      "value": 5.74,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/publish/due (none due).mixed.p95": {
+      "value": 117.93,
+      "unit": "ms",
+      "better": "lower"
+    },
+    "api.GET /api/publish/due (none due).bytes": {
+      "value": 66,
+      "unit": "B",
+      "better": "lower"
+    },
+    "api.mixed_load.rps": {
+      "value": 339.9,
+      "unit": "req/s",
+      "better": "higher"
+    },
+    "build.python startup": {
+      "value": 0.1,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.import poster (cold start)": {
+      "value": 0.52,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.ruff check (no cache)": {
+      "value": 0.19,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.mypy strict (cold cache)": {
+      "value": 6.64,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.mypy strict (warm cache)": {
+      "value": 0.46,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.check_js": {
+      "value": 0.26,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.pytest server suite": {
+      "value": 16.17,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.pytest browser suite": {
+      "value": 146.63,
+      "unit": "s",
+      "better": "lower"
+    },
+    "build.create_app": {
+      "value": 28.8,
+      "unit": "ms",
+      "better": "lower"
+    }
+  },
+  "promoted_from": "compare run on unchanged code (commit 3dbc814), machine quiet; replaces the baseline recorded under outside CPU load"
+}
