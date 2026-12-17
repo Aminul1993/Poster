@@ -11,6 +11,7 @@ While it runs, it also publishes scheduled posts as they fall due (on Vercel, a 
 """
 
 from __future__ import annotations
+
 import logging
 import os
 
