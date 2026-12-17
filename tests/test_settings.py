@@ -535,4 +535,3 @@ class TestMigrationScript:
         out = capsys.readouterr().out
         assert "* Text AI" in out and "test-groq-key" not in out
         assert script.main(["rotate"], config) == 0 and "Encrypted 3" in capsys.readouterr().out
-        assert script.main(["sql"]) == 0 and "CREATE TABLE IF NOT EXISTS poster_integration_settings" in capsys.readouterr().out

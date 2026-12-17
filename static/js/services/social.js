@@ -188,7 +188,7 @@ export class SocialService {
   assertConfigured() {
     if (!SERVER.social.configured) {
       throw new ApiError(`Facebook and Instagram are not set up on the server: ${SERVER.social.problem}`, {
-        kind: 'config', service: 'Meta', hint: 'Add META_ACCESS_TOKEN (and, on Vercel, a Postgres DATABASE_URL) to the server configuration and restart Poster.'
+        kind: 'config', service: 'Meta', hint: 'Add META_ACCESS_TOKEN (and, on Vercel, a Redis DATABASE_URL) to the server configuration and restart Poster.'
       });
     }
   }
@@ -202,7 +202,7 @@ export class SocialService {
     const database = SERVER.social.database;
     if (!database?.configured) {
       throw new ApiError(`The server has no database for scheduled posts: ${database?.problem || 'not configured.'}`, {
-        kind: 'config', service: 'Database', hint: 'Set DATABASE_URL (or POSTGRES_URL) in the server configuration and restart Poster.'
+        kind: 'config', service: 'Database', hint: 'Set DATABASE_URL (or REDIS_URL) in the server configuration and restart Poster.'
       });
     }
   }

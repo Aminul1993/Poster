@@ -65,7 +65,7 @@ class ActivityLog:
 
     def clear(self, *, keep_audit: bool = False) -> dict[str, Any]:
         """Deletes the entries; with ``keep_audit``, all but the server's record of changes to the integrations."""
-        return {"deleted": self.store.clear_activity(keep_prefix=f"{SERVER_ENTRY_PREFIX}%" if keep_audit else None,
+        return {"deleted": self.store.clear_activity(keep_prefix=SERVER_ENTRY_PREFIX if keep_audit else None,
                                                      keep_category="settings")}
 
     @staticmethod

@@ -217,7 +217,7 @@ export class SettingsView extends View {
       status(b),
       row('Graph API', [b.host, b.version].filter(Boolean).join(' · ') || '—'),
       row('Access token', b.tokenId ? 'Set on the server' : 'Missing', b.tokenId ? 'ok' : 'missing'),
-      row('Post queue', database.configured ? (database.kind === 'postgres' ? 'Postgres' : 'SQLite file next to app.py') : 'No database',
+      row('Post queue', database.configured ? (database.kind === 'redis' ? 'Redis' : 'SQLite file next to app.py') : 'No database',
         database.configured ? 'ok' : 'missing'),
       row('Publisher secret', b.cronSecretSet ? 'CRON_SECRET is set' : 'CRON_SECRET is not set: nothing can call /api/publish/due',
         b.cronSecretSet ? 'ok' : 'missing'),

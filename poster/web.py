@@ -39,7 +39,7 @@ from poster.services.imaging import ImageProviderFactory
 from poster.services.meta import MetaService
 from poster.services.settings_service import SettingsService
 from poster.services.social import SocialService, UrlMapper
-from poster.store import PostStore
+from poster.store import open_store
 
 log = logging.getLogger("poster")
 
@@ -78,7 +78,7 @@ def create_app(config: Config | None = None, *, http: HttpClient | None = None) 
     app = Flask("poster", root_path=str(BASE_DIR), static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = LIMITS["max_image_bytes"] + 1024 * 1024
     app.json.sort_keys = False  # type: ignore[attr-defined]
-    store = PostStore(config)
+    store = open_store(config)
     activity = ActivityLog(store)
     settings = SettingsService(config, store, activity)
     client = http

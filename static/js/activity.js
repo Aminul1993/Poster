@@ -43,7 +43,7 @@ function newestFirst(entries) {
  * database in batches; the card shows the newest page from the database, plus
  * entries not saved yet. Those also wait in browser storage, so a reload or a
  * stopped server does not lose them (and a log kept by an earlier version is
- * saved on the first start). Without a database (on Vercel before Postgres is
+ * saved on the first start). Without a database (on Vercel before Redis is
  * added) the log stays in browser storage. Emits "change" whenever there is
  * something new to render.
  */

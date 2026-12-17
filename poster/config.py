@@ -120,7 +120,7 @@ class Config:
     meta_app_id: str = ""
     # The Facebook Pages Poster may post to (and their Instagram accounts); empty allows every Page the token manages.
     meta_page_ids: tuple[str, ...] = ()
-    # Postgres URL for the post queue; without one (local runs only), a SQLite file next to app.py.
+    # Redis URL for the post queue; without one (local runs only), a SQLite file next to app.py.
     database_url: str = ""
     # Bearer token the scheduler sends to /api/publish/due.
     cron_secret: str = ""
@@ -184,8 +184,8 @@ class Config:
             meta_app_secret=env.text("META_APP_SECRET"),
             meta_app_id=env.text("META_APP_ID"),
             meta_page_ids=env.items("META_PAGE_IDS"),
-            # Vercel's Supabase and Neon integrations set POSTGRES_URL (the pooled connection).
-            database_url=env.text("DATABASE_URL") or env.text("POSTGRES_URL"),
+            # Vercel's Redis integrations set REDIS_URL (Redis Cloud, Upstash) or KV_URL (Upstash).
+            database_url=env.text("DATABASE_URL") or env.text("REDIS_URL") or env.text("KV_URL"),
             cron_secret=env.text("CRON_SECRET"),
             media_upload_endpoint=env.text("MEDIA_UPLOAD_ENDPOINT"),
             media_upload_preset=env.text("MEDIA_UPLOAD_PRESET"),

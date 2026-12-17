@@ -9,7 +9,7 @@ The package does four jobs:
 * optionally talks to an image AI provider (Pollinations, OpenAI Images,
   Stability AI, Flux or Gemini Image): a written description in, an image out,
   as an alternative to uploading one (``services/imaging/``),
-* keeps scheduled posts in its own queue (Postgres, or SQLite for local runs:
+* keeps scheduled posts in its own queue (Redis, or SQLite for local runs:
   ``store.py``) and publishes them to Facebook Pages and Instagram through
   Meta's Graph API when they fall due (``services/social.py``,
   ``services/meta.py``). Optionally, a media host turns uploads into the public

@@ -19,8 +19,8 @@ if str(ROOT) not in sys.path:
 from tests import fakes  # noqa: E402
 from tests.fakes import FakeUpstream  # noqa: E402
 
-# A throwaway Postgres database (its tables are dropped before every test) runs the queue tests against
-# Postgres; without one, every app gets its own in-memory SQLite queue.
+# A Redis URL (redis://localhost:6379/0) runs the queue tests against Redis, whose poster: keys are deleted
+# before every test; without one, every app gets its own in-memory SQLite queue.
 TEST_DATABASE_URL = os.environ.get("POSTER_TEST_DATABASE_URL", "")
 
 # Every setting Poster reads, so values from a local .env can never leak into a test.
@@ -35,7 +35,8 @@ BASE_ENV: dict[str, str] = {
     "META_GRAPH_VERSION": "",
     "META_APP_SECRET": "",
     "DATABASE_URL": TEST_DATABASE_URL or "sqlite:///:memory:",
-    "POSTGRES_URL": "",
+    "REDIS_URL": "",
+    "KV_URL": "",
     "CRON_SECRET": "test-cron-secret",
     "BLOB_READ_WRITE_TOKEN": "",
     "BLOB_STORE_ID": "",
@@ -96,11 +97,12 @@ def fake(monkeypatch: pytest.MonkeyPatch) -> FakeUpstream:
 @pytest.fixture(autouse=True)
 def fresh_database() -> None:
     if TEST_DATABASE_URL:
-        import psycopg
+        import redis
 
-        from poster.store import postgres_dsn
-        with psycopg.connect(postgres_dsn(TEST_DATABASE_URL), autocommit=True) as connection:
-            connection.execute("DROP TABLE IF EXISTS poster_posts, poster_state, poster_activity, poster_integration_settings")
+        with redis.Redis.from_url(TEST_DATABASE_URL) as client:
+            keys = list(client.scan_iter("poster:*"))
+            if keys:
+                client.delete(*keys)
 
 
 @pytest.fixture(autouse=True)

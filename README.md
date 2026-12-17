@@ -7,7 +7,7 @@ Upload images (or generate them from a description, or have AI change an uploade
 - `app.py`: the entry point, for Vercel and for `python app.py`.
 - `poster/`: the Flask server. It holds the credentials and handles every call to the AI providers, Meta and the optional media host.
   - `web.py`: routes, security headers, static assets. `routes/settings.py`: the Credentials & Integrations API. `context.py`: the services the routes use. `auth.py`: the password and the administrator check.
-  - `store.py`: the queue of scheduled posts, the activity log and the integration settings (Postgres, or a SQLite file for local runs). `activity.py`: the activity log. `crypto.py`: encryption and masking of saved credentials.
+  - `store.py`: the queue of scheduled posts, the activity log and the integration settings (`redis_store.py` in Redis, or `sqlite_store.py` in a SQLite file for local runs). `activity.py`: the activity log. `crypto.py`: encryption and masking of saved credentials.
   - `services/`: `settings_service.py` (integration settings: database first, then the environment), `ai/` (the text AI providers, their registry and `TextProviderFactory`), `imaging/` (the image AI providers and `ImageProviderFactory`), `meta.py` (Graph API), `social.py` (scheduling and the publisher) and `media.py` (Vercel Blob or an upload endpoint). `groq.py` and `imagegen.py` keep the older names.
   - `content.py`: model reply to post content. `imaging.py`: thumbnails and AVIF copies.
   - `config.py`: settings, limits and API paths. `retry.py`, `http.py`, `validation.py`.
@@ -28,7 +28,7 @@ python app.py               # http://127.0.0.1:5000
 
 Without credentials, Poster starts in **Demo mode**, where AI and scheduling are simulated.
 
-Locally, scheduled posts are kept in `poster.db` (SQLite) next to `app.py`, unless `DATABASE_URL` points to Postgres, and `python app.py` publishes them every minute while it runs. Facebook and Instagram still fetch each post's image from a public URL, so local runs need a public media host (see Notes).
+Locally, scheduled posts are kept in `poster.db` (SQLite) next to `app.py`, unless `DATABASE_URL` points to Redis, and `python app.py` publishes them every minute while it runs. Facebook and Instagram still fetch each post's image from a public URL, so local runs need a public media host (see Notes).
 
 ## Connect Facebook and Instagram
 
@@ -66,11 +66,11 @@ Each section shows only the chosen provider's fields, and has **Test connection*
 
 **Adding a provider.** Write a class in `poster/services/ai/providers/` (subclass `TextAIProvider`: `complete()` and `fetch_models()`) or `poster/services/imaging/providers/` (subclass `ImageAIProvider`: `generate_image()`, `edit_image()`, `test_connection()`), declare its `name`, `label` and `fields`, and add it to `TEXT_AI_PROVIDERS` or `IMAGE_AI_PROVIDERS` in the package's `factory.py`. The dashboard renders its fields, stores them encrypted, and the caption and image workflows use it through `TextProviderFactory` and `ImageProviderFactory`; nothing else changes.
 
-**Operations** (`python tools/migrate_settings.py …`): `generate-key` prints a new key; `migrate` creates the table and imports the environment; `status` lists each provider, its source and status (no secrets); `rotate` encrypts everything again under the first key of `SETTINGS_ENCRYPTION_KEY="new,old"` (then remove the old key); `sql` prints the table's SQL.
+**Operations** (`python tools/migrate_settings.py …`): `generate-key` prints a new key; `migrate` imports the environment; `status` lists each provider, its source and status (no secrets); `rotate` encrypts everything again under the first key of `SETTINGS_ENCRYPTION_KEY="new,old"` (then remove the old key).
 
 ## Deploy to Vercel
 
-1. Add a Postgres database from the Vercel Marketplace (Supabase or Neon). The integration sets `POSTGRES_URL`, which Poster uses; `DATABASE_URL` takes precedence if you set both. Poster creates its tables (`poster_posts`, `poster_state`, `poster_activity`) on first use, with row level security turned on, so Supabase's public REST API cannot read them.
+1. Add a Redis database from the Vercel Marketplace (Upstash or Redis Cloud). The integration sets `REDIS_URL` (Upstash also sets `KV_URL`), which Poster uses; `DATABASE_URL` takes precedence if you set it. Poster keeps everything under keys that start with `poster:`, so the database can be shared. Keep the provider's persistence on (it is by default on Upstash and Redis Cloud): the queue and the saved credentials live only there.
 2. Set the variables from `.env.example` in the Vercel project, including `CRON_SECRET` (a long random value, for example from `python -c "import secrets; print(secrets.token_urlsafe(32))"`) and `SETTINGS_ENCRYPTION_KEY` (`python tools/migrate_settings.py generate-key`). The provider credentials (`GROQ_API_KEY`, `META_ACCESS_TOKEN`, …) can be set here too, or entered later in Credentials & Integrations.
 3. Set `POSTER_PASSWORD` to a long random value. Poster serves a public address only with a password: the browser asks for it once (any user name), and requests without it are refused. Optionally set `POSTER_ADMIN_PASSWORD` as well, so that only those who know it can see or change credentials.
 4. Facebook and Instagram fetch post images from `/api/media/image/` without the password, so Deployment Protection must stay off for those URLs, and for `/api/publish/due`.
@@ -82,8 +82,8 @@ On Vercel, each request stops retrying after `POSTER_REQUEST_BUDGET` seconds (28
 
 - **Keep `SETTINGS_ENCRYPTION_KEY` safe and backed up**, like a database password. Without it, saved credentials cannot be decrypted: Poster then ignores them (the dashboard says so) and falls back to the environment. To change it, set `SETTINGS_ENCRYPTION_KEY="new,old"`, run `python tools/migrate_settings.py rotate` against the production database (or save each integration again), then remove the old key.
 - **Several instances.** Each server process reads the settings at most every 5 seconds (`API["settings"]["cache_seconds"]` in `config.py`); the instance that saved a change uses it at once, and the others within those seconds.
-- **Database.** The table is created on first use, like the others, with row level security on Postgres. `python tools/migrate_settings.py sql` prints it for a manual migration. If the database cannot be read, Poster keeps the settings it last read, or uses the environment.
-- **Rolling back** to a version without Credentials & Integrations is safe: it ignores the new table and reads the environment, so keep the environment variables of anything you need there.
+- **Database.** The settings are kept in Redis under `poster:settings` (in SQLite, the `poster_integration_settings` table, created on first use). If the database cannot be read, Poster keeps the settings it last read, or uses the environment.
+- **Rolling back** to a version without Credentials & Integrations is safe: it ignores the saved settings and reads the environment, so keep the environment variables of anything you need there.
 
 ### The publisher
 
@@ -109,7 +109,7 @@ pytest                                     # server and browser tests
 pytest --browser-channel msedge            # the browser tests on an installed Edge
 ```
 
-Tests never reach the real services or read your `.env`: the upstream APIs are replaced by in-memory fakes (`tests/fakes.py`), and every app gets its own in-memory SQLite queue. To run the queue against Postgres too, point `POSTER_TEST_DATABASE_URL` at a throwaway database: its tables are dropped before every test.
+Tests never reach the real services or read your `.env`: the upstream APIs are replaced by in-memory fakes (`tests/fakes.py`), and every app gets its own in-memory SQLite queue. To run the queue against Redis too, point `POSTER_TEST_DATABASE_URL` at a throwaway database (`redis://localhost:6379/0`, for example from `docker run -p 6379:6379 redis`): its `poster:` keys are deleted before every test.
 
 `requirements.txt` is a lock file. To change a dependency, edit `requirements.in` and run `pip-compile requirements.in`.
 

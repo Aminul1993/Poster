@@ -30,7 +30,7 @@ Poster is a self-hosted batch publisher. A set of photos, or images generated on
 ## Operating Context
 
 - **Where it runs:** locally with `python app.py` at `127.0.0.1:5000`, or on the owner's Vercel project. On Vercel, `POSTER_PASSWORD` is required (HTTP Basic auth, any user name).
-- **Services:** Groq (captions, through its OpenAI-compatible API), Meta's Graph API (publishing to the Facebook Pages a system user token manages and the Instagram accounts linked to them), a Postgres database (the post queue; Supabase or Neon on Vercel, SQLite locally), Pollinations (image generation and editing, optional), and Vercel Blob or another media host (public image URLs for Meta, optional).
+- **Services:** Groq (captions, through its OpenAI-compatible API), Meta's Graph API (publishing to the Facebook Pages a system user token manages and the Instagram accounts linked to them), a Redis database (the post queue; Upstash or Redis Cloud on Vercel, SQLite locally), Pollinations (image generation and editing, optional), and Vercel Blob or another media host (public image URLs for Meta, optional).
 - **Publisher:** Instagram's API cannot schedule, so Poster publishes queued posts itself when they fall due. On Vercel an outside scheduler (cron-job.org on the Hobby plan) calls `/api/publish/due` every minute with `CRON_SECRET`; `python app.py` publishes by itself while it runs.
 - **Demo mode:** without credentials, Poster starts in Demo mode. AI, image generation and scheduling are simulated. The header always shows whether Demo or Live is active.
 - **Workflow and UI names:**
